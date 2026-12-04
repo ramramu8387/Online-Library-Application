@@ -162,6 +162,12 @@ click on advanced select Use SMTP Authentication and for the Password field go t
 
 <img width="1365" height="307" alt="image" src="https://github.com/user-attachments/assets/f1baa119-460c-4c3d-aff7-7c390092ba73" />
 
+<img width="1341" height="328" alt="image" src="https://github.com/user-attachments/assets/49f6ad18-fc22-431f-8416-681c393c2740" />
+
+Select Use SSL and enter E-mail port number and E-mail address as like below and click on save.
+
+<img width="1365" height="523" alt="image" src="https://github.com/user-attachments/assets/2c8b5b05-0299-4f8f-b066-d6cbd1c34c3d" />
+
 
 After writing the pipeline script click on build and check the status of the pipeline as like below.
 
@@ -176,6 +182,10 @@ After writing the pipeline script click on build and check the status of the pip
 **DOCKERHUB OUTPUT**
 
 <img width="1365" height="637" alt="image" src="https://github.com/user-attachments/assets/bcc221ec-ab51-4ee7-8b58-19991d9e5b60" />
+
+**E-mail OUTPUT**
+
+<img width="1365" height="456" alt="image" src="https://github.com/user-attachments/assets/5bfd9494-e107-459d-a3df-0a5036d96215" />
 
 **DOCKER STACK OUTPUTS**
 
