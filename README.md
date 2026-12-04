@@ -258,27 +258,16 @@ Click on create record >> select Alias Name , Region and Load Balancer and click
 **PIPELINE CODE**
 
 pipeline {
-
-    agent {
-    
-        node {
-        
-            label 'prod'
-            
-        }
-        
-    }
-    
+    agent {    
+        node { 
+            label 'prod'           
+        }      
+    }   
     environment {
-    
-        scannerHome = tool 'mysonar'
-        
-    }
-    
+        scannerHome = tool 'mysonar'  
+    }   
     stages {
-    
         stage ("Code") {
-        
             steps {
                 git "https://github.com/ramramu8387/python-code-library-app.git"
             }
@@ -339,4 +328,3 @@ pipeline {
         }
     }
 }
-
