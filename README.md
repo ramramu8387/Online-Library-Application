@@ -158,9 +158,31 @@ Post installation integrate the script to the pipeline to scan the images at the
 
 After writing the pipeline script click on build and check the status of the pipeline as like below.
 
+**Pipeline StageView OUTPUT**
+
 <img width="1365" height="641" alt="image" src="https://github.com/user-attachments/assets/d5a40c7d-ede6-41ab-a669-e0093ba72ef6" />
 
-Step-9 :- In real time we will not use master server to access the application we will use only worker servers to access the application for that we will use Load Balancer.
+**SONARQUBE OUTPUT**
+
+<img width="1365" height="637" alt="image" src="https://github.com/user-attachments/assets/ac4de9f3-8ef6-42e4-a54f-810949b81cb9" />
+
+**DOCKERHUB OUTPUT**
+
+<img width="1365" height="637" alt="image" src="https://github.com/user-attachments/assets/bcc221ec-ab51-4ee7-8b58-19991d9e5b60" />
+
+**DOCKER STACK OUTPUTS**
+
+**Worker-1**
+
+<img width="1365" height="684" alt="image" src="https://github.com/user-attachments/assets/82351e3c-7b18-407d-b15c-33f46ad12202" />
+
+
+**Worker-2**
+
+<img width="1365" height="683" alt="image" src="https://github.com/user-attachments/assets/a8356c6a-557e-498d-ac5f-a96a0d7b35df" />
+
+
+Step-9 :- But in real time we will not use master server to access the application we will use only worker servers to access the application for that we will use Load Balancer.
 
 1. Before creating Load Balancer first we need to create Target Groups to group the all worker servers.
 
@@ -196,11 +218,41 @@ Step-9 :- In real time we will not use master server to access the application w
 
 6. Copy the DNS name and and access the application using chrome browser.
 
+<img width="1365" height="681" alt="image" src="https://github.com/user-attachments/assets/3161a997-5078-4223-ab84-38289bf69fcf" />
 
+7. To change DNS to the Load Balancer first purchase DNS from below platforms.
 
+godaddy
+hostinger
+name cheaper
+bigrock
+aws----->route53
 
+8. After purchasing go to the AWS Dashboard search Route 53 and click on Hosted Zones >> Create hosted zone >> Fill Domain Name and select Public hosted zone and click on create.
 
+<img width="1365" height="598" alt="image" src="https://github.com/user-attachments/assets/58c9588e-922e-4b99-8ffa-83b31a25be9f" />
 
+<img width="1365" height="598" alt="image" src="https://github.com/user-attachments/assets/89a0b7f3-7964-445a-bab0-fec81e6e7829" />
+
+<img width="1365" height="634" alt="image" src="https://github.com/user-attachments/assets/9019b3bc-aafa-42e9-93b8-555f4be51c76" />
+
+9. After that need to create record for that Hosted Zone.
+
+Click on create record >> select Alias Name , Region and Load Balancer and click on create records.
+
+<img width="1364" height="641" alt="image" src="https://github.com/user-attachments/assets/81c0b849-6176-4213-a331-6a8fd0433a68" />
+
+<img width="1365" height="638" alt="image" src="https://github.com/user-attachments/assets/5d993aa1-bd63-45e4-82a2-7d0f629e9d43" />
+
+10. After record creation we need to update Name Servers. To update NS select NS and copy Name Servers.
+
+<img width="1365" height="638" alt="image" src="https://github.com/user-attachments/assets/a2032fb3-2a9c-4db3-99cd-9c66ca35964a" />
+
+11. Go to BigRock open DNS and click on update Name Servers & DNS and paste all Name Servers.
+
+<img width="1711" height="1080" alt="image" src="https://github.com/user-attachments/assets/8c3f4d54-fca1-4c76-b17d-d6913c8eab01" />
+
+<img width="1703" height="1080" alt="image" src="https://github.com/user-attachments/assets/1bcd8fb7-8efd-4427-97fc-2ecb8cb069dc" />
 
 
 
