@@ -104,6 +104,19 @@ Step-8 :-Create a job and enter pipeline name and select pipeline style and Writ
 
 <img width="1363" height="631" alt="image" src="https://github.com/user-attachments/assets/2a54180c-4875-4ebd-a883-08b341507f2a" />
 
+1.Write pipeline script in the pipeline as like below to get code from git to pipeline.
+
+<img width="1365" height="634" alt="image" src="https://github.com/user-attachments/assets/0a5dfc3c-7bfc-4aec-8d86-3c99b35cbb7b" />
+
+2.In the stage-2 we need to integrate sonarqube generated script into the jenkins pipeline script.
+
+<img width="1365" height="633" alt="image" src="https://github.com/user-attachments/assets/f90961fa-a5c8-47c8-af17-cf3da24c124b" />
+
+3.Copy the script commands from the sonarqube project and paste in the CQA stage as like below.
+
+<img width="1365" height="336" alt="image" src="https://github.com/user-attachments/assets/9f45e116-5cf4-4b4c-bdb9-680914590fc0" />
+
+
 
 
 
