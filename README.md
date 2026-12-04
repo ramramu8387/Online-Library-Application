@@ -1,1 +1,113 @@
 # Online-Library-Application
+
+Step-1 :- Launch 1 instance for MANAGER & 2 instances for WORKERS & 1 instance for jenkins to create cluster with below features.
+
+1.Jenkins AMI = Amazon Linux Kernel 6.1, Instance type = c7i-flex.large, EBS = 18 GB, Security Groups=SSH,8080.
+
+2.MANAGER AMI = Amazon Linux Kernel 6.1, Instance type = c7i-flex.large, EBS = 18 GB, Security Groups=SSH,All Traffic.
+
+3.WORKERS AMI = Amazon Linux Kernel 6.1, Instance type = t3.micro, EBS = 18 GB, Security Groups=SSH,All Traffic.
+
+<img width="1124" height="283" alt="image" src="https://github.com/user-attachments/assets/e09481f0-0a7c-4fe4-a1a5-0c2a101ec388" />
+
+
+Step-2 :- Set hostnames to all instances for identification using below command.
+
+hostnamectl set-hostname "server-name"
+
+Step-3 :- Setup all the tools on their respective servers.
+
+**1.Jenkins Setup Using below commands**
+
+yum install java-21-amazon-corretto -y
+
+java -version
+
+sudo wget -O /etc/yum.repos.d/jenkins.repo \
+    https://pkg.jenkins.io/rpm/jenkins.repo
+
+yum install jenkins -y
+
+systemctl status jenkins
+
+systemctl start jenkins
+
+systemctl status jenkins
+
+**2.Install the java & git in the MANAGER instance using below commands.**
+
+yum install java-21-amazon-corretto -y
+
+yum install git -y
+
+Step-4 :- To run the jenkins pipeline in MANAGER instance we need to make a master-slave connection.
+
+Go to the manage jenkins select Nodes and click on new node and provide node name, Number of executors, root directory is /home/ec2-user/jenkins/ , Label Name & select 2nd option in usage & select Launch Method as Launch agents via SSH and provide HOST private IP and add credentials select kind as SSH Username with private key and select credentials and give Host Key verification Strategy and click on save and check the connection.
+
+Step-5 :- Docker installation
+
+Install the docker in Jenkins server and start the service using below command.
+
+yum install docker -y && systemctl start docker
+
+Step-6 :- Setup the sonarqube using sonar image and run the container in the Jenkins instance using below command.
+
+docker run -itd --name sonar -p 1234:9000 sonarqube:lts-community
+
+Access the sonarqube and select manually and enter Project Name and click on jenkins , GitHub, Configure Analysis and continue and select Maven it will generate script.
+
+<img width="1365" height="234" alt="image" src="https://github.com/user-attachments/assets/efb0f8b3-897c-4573-a2c2-1521a7c0eae3" />
+
+<img width="1365" height="349" alt="image" src="https://github.com/user-attachments/assets/816aa3b1-9e71-44e4-a3f4-746910f6da62" />
+
+<img width="1365" height="432" alt="image" src="https://github.com/user-attachments/assets/ae5d75a8-353e-4819-b6bd-1ecb65f7272c" />
+
+<img width="1365" height="433" alt="image" src="https://github.com/user-attachments/assets/b0cbbd4c-881a-413a-a81d-3c20e1b41039" />
+
+<img width="1365" height="549" alt="image" src="https://github.com/user-attachments/assets/7002ff74-dbe8-4981-9fd1-134ee466ed5b" />
+
+Step-7 :- Install Sonarqube scanner plugin in jenkins & Integrate sonarqube with the jenkins.
+
+1.Go to manage jenkins >> System >> and search for SonarQube severs Name: mysonar
+
+<img width="1365" height="568" alt="image" src="https://github.com/user-attachments/assets/7d95053e-bf75-4b66-833c-05ceac465b5c" />
+
+2.For credentials, click on add
+
+kind: secret text
+
+<img width="552" height="601" alt="image" src="https://github.com/user-attachments/assets/eb34f541-5e52-4e09-8c07-d80684a66368" />
+
+3.Now it will ask the secret. To get the secret go to that sonarqube dashboard and select your profilenand click on My Account and Go to security tab and Enter any token-name and click on Generate.
+
+<img width="1365" height="241" alt="image" src="https://github.com/user-attachments/assets/2979fc4c-b965-40bb-9b2c-4e046628e1d5" />
+
+<img width="1365" height="152" alt="image" src="https://github.com/user-attachments/assets/0e501865-4cb4-4346-8a97-a5d69ac05596" />
+
+<img width="1005" height="411" alt="image" src="https://github.com/user-attachments/assets/886d4c57-7b50-435a-afd8-2a1a651ea46f" />
+
+4.copy the token and paste it in credentials tab in jenkins
+
+<img width="554" height="507" alt="image" src="https://github.com/user-attachments/assets/72c4149b-2d26-4bab-a7fe-a0ccb15f8978" />
+
+5.Now click on add and select the credentials and click on save.
+
+<img width="1365" height="632" alt="image" src="https://github.com/user-attachments/assets/b3c9c8bf-0b2b-474c-b4bf-33a4db3491c0" />
+
+6.Now navigate to manage jenkins >> tools and integrate SonarQube tool.
+
+<img width="1365" height="636" alt="image" src="https://github.com/user-attachments/assets/55342315-821a-4bca-aab7-840077325e2c" />
+
+
+
+
+
+
+
+
+
+
+
+
+
+
