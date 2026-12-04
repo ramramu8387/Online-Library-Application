@@ -156,6 +156,13 @@ Post installation integrate the script to the pipeline to scan the images at the
 
 <img width="786" height="150" alt="image" src="https://github.com/user-attachments/assets/6960ea67-d08d-4fbb-a533-ff93be7ff8a0" />
 
+9. After completeing all stages integrate the E-mail to get pipeline status notification. Go to the manage jenkins >> Syatem and search for E-mail Notification and in the smtp server fill "smtp.gmail.com".
+
+click on advanced select Use SMTP Authentication and for the Password field go to the email click Profile >> Manage Your Google Account >> Search for App Passwords enter any name and click on generate and copy the password and paste in the jenkins.
+
+<img width="1365" height="307" alt="image" src="https://github.com/user-attachments/assets/f1baa119-460c-4c3d-aff7-7c390092ba73" />
+
+
 After writing the pipeline script click on build and check the status of the pipeline as like below.
 
 **Pipeline StageView OUTPUT**
