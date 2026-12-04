@@ -46,7 +46,7 @@ Go to the manage jenkins select Nodes and click on new node and provide node nam
 
 Step-5 :- Docker installation
 
-Install the docker in Jenkins server and start the service using below command.
+Install the docker in Jenkins, Master, Worker-1 and Worker-2 servers and start the service using below command.
 
 yum install docker -y && systemctl start docker
 
@@ -108,7 +108,7 @@ Step-8 :-Create a job and enter pipeline name and select pipeline style and Writ
 
 <img width="1365" height="634" alt="image" src="https://github.com/user-attachments/assets/0a5dfc3c-7bfc-4aec-8d86-3c99b35cbb7b" />
 
-2.In the stage-2 we need to integrate sonarqube generated script into the jenkins pipeline script.
+2.In the stage-2 we need to integrate sonarqube generated script into the jenkins pipeline script and before that we need to install sonarqube scanner plugin in jenkins.
 
 <img width="1365" height="633" alt="image" src="https://github.com/user-attachments/assets/f90961fa-a5c8-47c8-af17-cf3da24c124b" />
 
@@ -116,7 +116,31 @@ Step-8 :-Create a job and enter pipeline name and select pipeline style and Writ
 
 <img width="1365" height="336" alt="image" src="https://github.com/user-attachments/assets/9f45e116-5cf4-4b4c-bdb9-680914590fc0" />
 
+4.In the stage-3 Integrate the script to build the images into the pipeline script.
 
+<img width="1365" height="353" alt="image" src="https://github.com/user-attachments/assets/fda0799d-b9ad-4812-bb11-cdfade54a359" />
+
+After integrating the script click on save and build the pipeline. At the build stage we will get pipeline failure and click on logs in the pipeline stageview. In the logs it will show the permission denied error to the "/var/run/docker.sock" path.
+
+<img width="1365" height="192" alt="image" src="https://github.com/user-attachments/assets/bc7ed314-499b-488c-baa2-ef0c3aae7225" />
+
+To fix this give full permissions to the "/var/run/docker.sock" path in the master server using below command and build the pipeline will get success.
+
+chmod 777 /var/run/docker.sock
+
+5. Install the trivy tool on master server to scan the images for to get vulnerabilities present in the images using below command.
+
+curl -sfL https://raw.githubusercontent.com/aquasecurity/trivy/main/contrib/install.sh | sudo sh -s -- -b /usr/local/bin
+
+Post installation integrate the script to the pipeline to scan the images at the stage-4.
+
+<img width="1365" height="287" alt="image" src="https://github.com/user-attachments/assets/db19bbc6-493b-4575-93cb-33618e104573" />
+
+6. At the stage-5 after scanning the images if there is no vulnerabilities we need to tag the images to the repository to push into the dockerhub at the Tag stage.
+
+<img width="1362" height="293" alt="image" src="https://github.com/user-attachments/assets/eab19909-36f7-4f73-b910-79631f28f521" />
+
+7. 
 
 
 
