@@ -270,6 +270,7 @@ services:
       - "3306:3306"
 
   auth_service:
+  
     image: mohan630271/libraryproject:authimage
     deploy:
       replicas: 1
@@ -280,6 +281,7 @@ services:
     
 
   book_service:
+  
     image: mohan630271/libraryproject:bookimage
     deploy:
       replicas: 1
@@ -289,6 +291,7 @@ services:
       - db
       
   borrow_service:
+  
     image: mohan630271/libraryproject:borrowimage
     deploy:
       replicas: 1
@@ -298,6 +301,7 @@ services:
       - db
 
   frontend:
+  
     image: mohan630271/libraryproject:appimage
     deploy:
       replicas: 1
