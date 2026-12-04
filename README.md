@@ -255,6 +255,57 @@ Click on create record >> select Alias Name , Region and Load Balancer and click
 <img width="1703" height="1080" alt="image" src="https://github.com/user-attachments/assets/1bcd8fb7-8efd-4427-97fc-2ecb8cb069dc" />
 
 
+**DOCKER COMPOSE FILE**
+
+---
+services:
+  db:
+    image: mohan630271/libraryproject:dbimage
+    deploy:
+      replicas: 1
+    ports:
+      - "3306:3306"
+
+  auth_service:
+    image: mohan630271/libraryproject:authimage
+    deploy:
+      replicas: 1
+    ports:
+      - "5001:5001"
+    depends_on:
+      - db
+    
+
+  book_service:
+    image: mohan630271/libraryproject:bookimage
+    deploy:
+      replicas: 1
+    ports:
+      - "5002:5002"
+    depends_on:
+      - db
+      
+  borrow_service:
+    image: mohan630271/libraryproject:borrowimage
+    deploy:
+      replicas: 1
+    ports:
+      - "5003:5003"
+    depends_on:
+      - db
+
+  frontend:
+    image: mohan630271/libraryproject:appimage
+    deploy:
+      replicas: 1
+    ports:
+      - "5000:5000"
+    depends_on:
+      - auth_service
+      - book_service
+      - borrow_service
+
+
 **PIPELINE CODE**
 
 pipeline {
@@ -329,3 +380,4 @@ pipeline {
         }
     }
 }
+
