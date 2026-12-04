@@ -260,7 +260,9 @@ Click on create record >> select Alias Name , Region and Load Balancer and click
 ---
 
 services:
+
   db:
+  
     image: mohan630271/libraryproject:dbimage
     deploy:
       replicas: 1
