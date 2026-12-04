@@ -98,9 +98,11 @@ kind: secret text
 
 <img width="1365" height="636" alt="image" src="https://github.com/user-attachments/assets/55342315-821a-4bca-aab7-840077325e2c" />
 
+7.After adding SonarQube tool, just click on save.
 
+Step-8 :-Create a job and enter pipeline name and select pipeline style and Write pipeline script in the pipeline.
 
-
+<img width="1363" height="631" alt="image" src="https://github.com/user-attachments/assets/2a54180c-4875-4ebd-a883-08b341507f2a" />
 
 
 
