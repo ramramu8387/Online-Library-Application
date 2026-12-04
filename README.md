@@ -248,13 +248,95 @@ Click on create record >> select Alias Name , Region and Load Balancer and click
 
 <img width="1365" height="638" alt="image" src="https://github.com/user-attachments/assets/a2032fb3-2a9c-4db3-99cd-9c66ca35964a" />
 
-11. Go to BigRock open DNS and click on update Name Servers & DNS and paste all Name Servers.
+11. Go to BigRock open DNS and click on update Name Servers & DNS and paste all Name Servers and click on Update and access the application with new DNS name.
 
 <img width="1711" height="1080" alt="image" src="https://github.com/user-attachments/assets/8c3f4d54-fca1-4c76-b17d-d6913c8eab01" />
 
 <img width="1703" height="1080" alt="image" src="https://github.com/user-attachments/assets/1bcd8fb7-8efd-4427-97fc-2ecb8cb069dc" />
 
 
+**PIPELINE CODE**
 
+pipeline {
 
+    agent {
+    
+        node {
+        
+            label 'prod'
+            
+        }
+        
+    }
+    
+    environment {
+    
+        scannerHome = tool 'mysonar'
+        
+    }
+    
+    stages {
+    
+        stage ("Code") {
+        
+            steps {
+                git "https://github.com/ramramu8387/python-code-library-app.git"
+            }
+        }
+        stage ("CQA") {
+            steps {
+                withSonarQubeEnv('mysonar') {
+                    sh "${scannerHome}/bin/sonar-scanner -Dsonar.projectKey=myproject"
+                }
+            }
+        }
+        stage ("Build") {
+            steps {
+                sh '''
+                    docker build -t dbimage database/
+                    docker build -t authimage auth/
+                    docker build -t bookimage book/
+                    docker build -t borrowimage borrow/
+                    docker build -t appimage .
+                '''
+            }
+        }
+        stage ("Scan") {
+            steps {
+                sh 'trivy image dbimage'
+                sh 'trivy image authimage'
+                sh 'trivy image bookimage'
+                sh 'trivy image borrowimage'
+                sh 'trivy image appimage'
+            }
+        }
+        stage ("Tag") {
+            steps {
+                sh 'docker tag dbimage mohan630271/libraryproject:dbimage'
+                sh 'docker tag authimage mohan630271/libraryproject:authimage'
+                sh 'docker tag bookimage mohan630271/libraryproject:bookimage'
+                sh 'docker tag borrowimage mohan630271/libraryproject:borrowimage'
+                sh 'docker tag appimage mohan630271/libraryproject:appimage'
+            }
+        }
+        stage ("Registry") {
+            steps {
+                script {
+                    withDockerRegistry(credentialsId: 'dockerhub') {
+                        sh 'docker push mohan630271/libraryproject:dbimage'
+                        sh 'docker push mohan630271/libraryproject:authimage'
+                        sh 'docker push mohan630271/libraryproject:bookimage'
+                        sh 'docker push mohan630271/libraryproject:borrowimage'
+                        sh 'docker push mohan630271/libraryproject:appimage'
+                    }
+                }
+            }
+        }
+        stage ("Deploy") {
+            steps {
+                sh 'docker stack deploy libraryapp --compose-file=compose.yml'
+            }
+        }
+    }
+}
 
