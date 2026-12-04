@@ -258,6 +258,7 @@ Click on create record >> select Alias Name , Region and Load Balancer and click
 **PIPELINE CODE**
 
 pipeline {
+
     agent {    
         node { 
             label 'prod'           
