@@ -44,11 +44,19 @@ Step-4 :- To run the jenkins pipeline in MANAGER instance we need to make a mast
 
 Go to the manage jenkins select Nodes and click on new node and provide node name, Number of executors, root directory is /home/ec2-user/jenkins/ , Label Name & select 2nd option in usage & select Launch Method as Launch agents via SSH and provide HOST private IP and add credentials select kind as SSH Username with private key and select credentials and give Host Key verification Strategy and click on save and check the connection.
 
-Step-5 :- Docker installation
+Step-5 :- **Docker installation & Cluster Setup**
 
 Install the docker in Jenkins, Master, Worker-1 and Worker-2 servers and start the service using below command.
 
 yum install docker -y && systemctl start docker
+
+**Cluster Setup**
+
+Run the command in manager instance
+
+docker swarm init
+
+Copy the docker swarm token & Paste in the worker instances
 
 Step-6 :- Setup the sonarqube using sonar image and run the container in the Jenkins instance using below command.
 
@@ -100,7 +108,7 @@ kind: secret text
 
 7.After adding SonarQube tool, just click on save.
 
-Step-8 :-Create a job and enter pipeline name and select pipeline style and Write pipeline script in the pipeline.
+Step-8 :- Create a job and enter pipeline name and select pipeline style and Write pipeline script in the pipeline.
 
 <img width="1363" height="631" alt="image" src="https://github.com/user-attachments/assets/2a54180c-4875-4ebd-a883-08b341507f2a" />
 
@@ -136,11 +144,59 @@ Post installation integrate the script to the pipeline to scan the images at the
 
 <img width="1365" height="287" alt="image" src="https://github.com/user-attachments/assets/db19bbc6-493b-4575-93cb-33618e104573" />
 
-6. At the stage-5 after scanning the images if there is no vulnerabilities we need to tag the images to the repository to push into the dockerhub at the Tag stage.
+6. At the stage-5 after scanning the images if there is no vulnerabilities integrate the docker tag commands to the pipeline script to push images into the dockerhub at the Tag stage.
 
 <img width="1362" height="293" alt="image" src="https://github.com/user-attachments/assets/eab19909-36f7-4f73-b910-79631f28f521" />
 
-7. 
+7. At the stage-6 after image tagging integrate docker push commands to the pipeline script to push the images into docker registry.
+
+<img width="1365" height="489" alt="image" src="https://github.com/user-attachments/assets/417e073f-f155-4bdd-93a1-d72cd646b4dc" />
+
+8. At the stage-7 integrate a docker stack deploy command into pipeline script to deploy the application using docker stack compose file.
+
+<img width="786" height="150" alt="image" src="https://github.com/user-attachments/assets/6960ea67-d08d-4fbb-a533-ff93be7ff8a0" />
+
+After writing the pipeline script click on build and check the status of the pipeline as like below.
+
+<img width="1365" height="641" alt="image" src="https://github.com/user-attachments/assets/d5a40c7d-ede6-41ab-a669-e0093ba72ef6" />
+
+Step-9 :- In real time we will not use master server to access the application we will use only worker servers to access the application for that we will use Load Balancer.
+
+1. Before creating Load Balancer first we need to create Target Groups to group the all worker servers.
+
+2. Go to AWS Dashboard >> Load Balancers >> Target Groups click on create target group.
+
+<img width="1365" height="633" alt="image" src="https://github.com/user-attachments/assets/eb94a9b2-ad98-4c5c-be27-5d283695c6e4" />
+
+3. Select instances and give target group name and application port number as 5000 and click on next and select instances to route the traffic and click on including as pending below after that click on next and create target group.
+
+<img width="1365" height="635" alt="image" src="https://github.com/user-attachments/assets/0f9cf1dc-50e2-4519-8c64-07b512db64fc" />
+
+<img width="1365" height="585" alt="image" src="https://github.com/user-attachments/assets/61655732-5d61-400a-bcda-4e5839f7ef69" />
+
+<img width="1365" height="607" alt="image" src="https://github.com/user-attachments/assets/fc9dc653-f8d3-40bd-8734-180394619a17" />
+
+<img width="1365" height="634" alt="image" src="https://github.com/user-attachments/assets/9984d0d9-f8ec-4f79-84d8-d14527321a2d" />
+
+4. After that create Load Balancer and attach target group to the Load Balancer.
+
+5. Click on Load Balancer >> Create Load Balancer >> Select Application Load Balancer and give Load Balancer Name and select servers availability zones and select server security groups and target group and click on create load Balancer.
+
+<img width="1365" height="265" alt="image" src="https://github.com/user-attachments/assets/b11f57a5-6619-4f5a-8240-8d7f5cd40033" />
+
+<img width="1365" height="637" alt="image" src="https://github.com/user-attachments/assets/fe238c86-83d6-424a-a440-05a653ec74fd" />
+
+<img width="1365" height="610" alt="image" src="https://github.com/user-attachments/assets/fbb3e4cc-9042-491d-84ba-8b499427dace" />
+
+<img width="1365" height="573" alt="image" src="https://github.com/user-attachments/assets/e58fa17a-42cd-4828-a856-34c0f5a283f3" />
+
+<img width="1365" height="634" alt="image" src="https://github.com/user-attachments/assets/47786c42-eb7d-40bf-95fe-6367812c1566" />
+
+<img width="1365" height="639" alt="image" src="https://github.com/user-attachments/assets/d3d88936-3986-47e9-aa35-7764ecccb85a" />
+
+6. Copy the DNS name and and access the application using chrome browser.
+
+
 
 
 
