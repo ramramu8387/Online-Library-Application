@@ -44,6 +44,8 @@ Step-4 :- To run the jenkins pipeline in MANAGER instance we need to make a mast
 
 Go to the manage jenkins select Nodes and click on new node and provide node name, Number of executors, root directory is /home/ec2-user/jenkins/ , Label Name & select 2nd option in usage & select Launch Method as Launch agents via SSH and provide HOST private IP and add credentials select kind as SSH Username with private key and select credentials and give Host Key verification Strategy and click on save and check the connection.
 
+<img width="1365" height="436" alt="image" src="https://github.com/user-attachments/assets/35922047-aaa9-4fef-8482-46ebc1b4e0a4" />
+
 Step-5 :- **Docker installation & Cluster Setup**
 
 Install the docker in Jenkins, Master, Worker-1 and Worker-2 servers and start the service using below command.
